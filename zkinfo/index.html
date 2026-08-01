@@ -1,0 +1,2890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZAYD MOTORLAB | Automotive World</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#05070b;
+    color:white;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+    radial-gradient(circle at 10% 10%,rgba(0,220,255,.13),transparent 30%),
+    radial-gradient(circle at 90% 30%,rgba(100,70,255,.12),transparent 30%),
+    radial-gradient(circle at 50% 90%,rgba(0,220,255,.07),transparent 35%);
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    opacity:.07;
+    background-image:
+    linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+    background-size:50px 50px;
+    pointer-events:none;
+}
+
+/* HEADER */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:17px 6%;
+    background:rgba(5,7,11,.78);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+    display:flex;
+    flex-direction:column;
+    line-height:.9;
+}
+
+.logo .zayd{
+    font-size:27px;
+    font-weight:1000;
+    color:white;
+    letter-spacing:5px;
+}
+
+.logo .motor{
+    font-size:17px;
+    font-weight:900;
+    color:#00ddff;
+    letter-spacing:4px;
+    margin-top:5px;
+}
+
+.logo small{
+    color:#666;
+    font-size:7px;
+    letter-spacing:2.5px;
+    margin-top:8px;
+}
+
+nav{
+    display:flex;
+    gap:28px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#aaa;
+    font-size:13px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#00ddff;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    padding:150px 7% 80px;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-content{
+    width:52%;
+    z-index:2;
+}
+
+.badge{
+    display:inline-block;
+    padding:9px 16px;
+    border-radius:30px;
+    border:1px solid rgba(0,221,255,.3);
+    background:rgba(0,221,255,.06);
+    color:#00ddff;
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.hero h1{
+    margin-top:25px;
+    font-size:clamp(60px,8vw,110px);
+    line-height:.85;
+    letter-spacing:-6px;
+}
+
+.hero h1 span{
+    color:#00ddff;
+}
+
+.hero h2{
+    margin-top:24px;
+    font-size:35px;
+}
+
+.hero p{
+    max-width:600px;
+    margin-top:20px;
+    color:#7d8490;
+    line-height:1.8;
+}
+
+.hero-buttons{
+    margin-top:30px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:15px 25px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.primary{
+    background:#00ddff;
+    color:#001015;
+}
+
+.primary:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 40px rgba(0,221,255,.25);
+}
+
+.secondary{
+    color:white;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.12);
+}
+
+.secondary:hover{
+    border-color:#00ddff;
+    transform:translateY(-4px);
+}
+
+.hero-car{
+    position:absolute;
+    right:-6%;
+    width:60%;
+    max-width:850px;
+}
+
+.hero-car img{
+    width:100%;
+    filter:
+    drop-shadow(0 30px 50px rgba(0,0,0,.8))
+    drop-shadow(0 0 35px rgba(0,221,255,.15));
+    animation:floatCar 5s ease-in-out infinite;
+}
+
+@keyframes floatCar{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-13px)}
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    padding:0 7% 80px;
+}
+
+.stat{
+    padding:25px;
+    border-radius:18px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.07);
+    backdrop-filter:blur(10px);
+}
+
+.stat b{
+    font-size:30px;
+    color:#00ddff;
+}
+
+.stat p{
+    margin-top:7px;
+    color:#777;
+}
+
+/* SECTIONS */
+
+.section{
+    padding:100px 7%;
+}
+
+.heading{
+    margin-bottom:40px;
+}
+
+.mini{
+    color:#00ddff;
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+.heading h2{
+    margin-top:10px;
+    font-size:clamp(38px,5vw,60px);
+}
+
+.heading h2 span{
+    color:#00ddff;
+}
+
+.heading p{
+    margin-top:10px;
+    color:#777;
+}
+
+/* CATEGORIES */
+
+.categories{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    padding-bottom:15px;
+    margin-bottom:30px;
+}
+
+.categories::-webkit-scrollbar{
+    height:4px;
+}
+
+.categories::-webkit-scrollbar-thumb{
+    background:#00ddff;
+    border-radius:20px;
+}
+
+.category{
+    flex-shrink:0;
+    padding:12px 18px;
+    border-radius:30px;
+    border:1px solid rgba(255,255,255,.1);
+    background:#0d1118;
+    color:#999;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.category:hover,
+.category.active{
+    color:#001015;
+    background:#00ddff;
+    border-color:#00ddff;
+}
+
+/* FILTERS */
+
+.filters{
+    display:flex;
+    gap:12px;
+    margin-bottom:35px;
+}
+
+.search{
+    flex:1;
+    padding:16px 20px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.1);
+    background:#0d1118;
+    color:white;
+    outline:none;
+    font-size:15px;
+}
+
+.search:focus{
+    border-color:#00ddff;
+    box-shadow:0 0 20px rgba(0,221,255,.08);
+}
+
+.sort{
+    padding:15px;
+    border-radius:14px;
+    background:#0d1118;
+    color:white;
+    border:1px solid rgba(255,255,255,.1);
+    outline:none;
+}
+
+/* CAR GRID */
+
+.car-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:20px;
+}
+
+.card{
+    overflow:hidden;
+    background:rgba(15,19,27,.9);
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:22px;
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:rgba(0,221,255,.5);
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.4),
+    0 0 25px rgba(0,221,255,.06);
+}
+
+.card-image{
+    height:190px;
+    position:relative;
+    overflow:hidden;
+    background:#111;
+}
+
+.card-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.card:hover .card-image img{
+    transform:scale(1.08);
+}
+
+.card-category{
+    position:absolute;
+    top:12px;
+    left:12px;
+    padding:6px 10px;
+    border-radius:8px;
+    background:rgba(0,0,0,.75);
+    color:#00ddff;
+    font-size:9px;
+    font-weight:bold;
+}
+
+.card-body{
+    padding:18px;
+}
+
+.brand{
+    color:#00ddff;
+    font-size:10px;
+    font-weight:bold;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.card h3{
+    margin-top:7px;
+    font-size:19px;
+}
+
+.engine{
+    margin-top:5px;
+    color:#666;
+    font-size:12px;
+}
+
+.specs{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-top:15px;
+}
+
+.spec{
+    padding:9px;
+    border-radius:9px;
+    background:rgba(255,255,255,.035);
+}
+
+.spec small{
+    display:block;
+    color:#666;
+    font-size:8px;
+}
+
+.spec b{
+    font-size:11px;
+}
+
+.details{
+    width:100%;
+    margin-top:13px;
+    padding:11px;
+    border-radius:10px;
+    background:rgba(0,221,255,.06);
+    border:1px solid rgba(0,221,255,.25);
+    color:#00ddff;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.details:hover{
+    background:#00ddff;
+    color:#001015;
+}
+
+/* COMPARISON */
+
+.compare-box{
+    max-width:1100px;
+    margin:auto;
+    padding:30px;
+    border-radius:28px;
+    background:rgba(15,19,27,.9);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.selectors{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.selector{
+    padding:18px;
+    border-radius:15px;
+    background:#0a0e14;
+}
+
+.selector label{
+    display:block;
+    color:#00ddff;
+    font-size:10px;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.selector select{
+    width:100%;
+    padding:13px;
+    border-radius:10px;
+    background:#11161e;
+    color:white;
+    border:1px solid rgba(255,255,255,.1);
+    outline:none;
+}
+
+.compare-cars{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    position:relative;
+}
+
+.compare-car{
+    text-align:center;
+}
+
+.compare-car img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    border-radius:18px;
+}
+
+.compare-car h3{
+    margin-top:15px;
+    font-size:24px;
+}
+
+.vs{
+    position:absolute;
+    left:50%;
+    top:100px;
+    transform:translateX(-50%);
+    width:55px;
+    height:55px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:#00ddff;
+    color:#001015;
+    font-weight:1000;
+    z-index:5;
+}
+
+.compare-table{
+    width:100%;
+    margin-top:25px;
+    border-collapse:collapse;
+}
+
+.compare-table td{
+    padding:15px;
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,.06);
+}
+
+.compare-table td:first-child{
+    color:#666;
+}
+
+.compare-table td:not(:first-child){
+    font-weight:bold;
+}
+
+.performance{
+    margin-top:30px;
+}
+
+.performance-row{
+    margin-bottom:18px;
+}
+
+.performance-title{
+    display:flex;
+    justify-content:space-between;
+    font-size:10px;
+    margin-bottom:7px;
+}
+
+.bar{
+    height:8px;
+    background:#171c25;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    background:linear-gradient(90deg,#00ddff,#6775ff);
+    border-radius:20px;
+    transition:.5s;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    z-index:3000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(0,0,0,.82);
+    backdrop-filter:blur(12px);
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:min(850px,100%);
+    max-height:90vh;
+    overflow:auto;
+    padding:25px;
+    border-radius:25px;
+    background:#0c1017;
+    border:1px solid rgba(255,255,255,.1);
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:18px;
+    top:18px;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    border:0;
+    background:rgba(0,0,0,.7);
+    color:white;
+    cursor:pointer;
+    font-size:20px;
+    z-index:5;
+}
+
+.modal-img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    border-radius:18px;
+}
+
+.modal-brand{
+    margin-top:20px;
+    color:#00ddff;
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.modal h2{
+    margin-top:8px;
+    font-size:36px;
+}
+
+.modal-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:25px;
+}
+
+.modal-stat{
+    padding:15px;
+    background:rgba(255,255,255,.04);
+    border-radius:12px;
+}
+
+.modal-stat small{
+    display:block;
+    color:#666;
+    margin-bottom:5px;
+}
+
+/* FOOTER */
+
+footer{
+    padding:70px 7%;
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+.footer-logo{
+    font-size:38px;
+    font-weight:1000;
+    letter-spacing:2px;
+}
+
+.footer-logo span{
+    color:#00ddff;
+}
+
+footer p{
+    margin-top:10px;
+    color:#666;
+}
+
+/* TOP */
+
+.top{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    border:1px solid rgba(0,221,255,.4);
+    background:#0b1118;
+    color:#00ddff;
+    cursor:pointer;
+    z-index:500;
+    font-size:20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+    .car-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .hero-content{
+        width:65%;
+    }
+
+    .hero-car{
+        opacity:.3;
+    }
+}
+
+@media(max-width:750px){
+
+    nav{
+        display:none;
+    }
+
+    .hero{
+        padding-left:6%;
+        padding-right:6%;
+    }
+
+    .hero-content{
+        width:100%;
+    }
+
+    .hero-car{
+        width:100%;
+        right:-35%;
+        opacity:.18;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+        padding-left:6%;
+        padding-right:6%;
+    }
+
+    .section{
+        padding:70px 6%;
+    }
+
+    .car-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .selectors{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:500px){
+
+    .logo .zayd{
+        font-size:21px;
+    }
+
+    .logo .motor{
+        font-size:13px;
+    }
+
+    .car-grid{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .compare-cars{
+        grid-template-columns:1fr;
+    }
+
+    .vs{
+        display:none;
+    }
+
+    .modal-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .modal-img{
+        height:230px;
+    }
+
+    .filters{
+        flex-direction:column;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+
+        <span class="zayd">
+            ZAYD
+        </span>
+
+        <span class="motor">
+            MOTORLAB
+        </span>
+
+        <small>
+            THE AUTOMOTIVE EXPERIENCE
+        </small>
+
+    </div>
+
+    <nav>
+
+        <a href="#home">HOME</a>
+        <a href="#cars">CARS</a>
+        <a href="#compare">COMPARE</a>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            ✦ THE ULTIMATE CAR DATABASE
+        </div>
+
+        <h1>
+            ZAYD<br>
+            <span>MOTORLAB.</span>
+        </h1>
+
+        <h2>
+            The world of cars 🚘
+        </h2>
+
+        <p>
+            Explore 100 legendary cars from around the world.
+            Discover performance, luxury, electric vehicles,
+            supercars, SUVs, sports cars, muscle cars and more.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a class="btn primary" href="#cars">
+                EXPLORE CARS →
+            </a>
+
+            <a class="btn secondary" href="#compare">
+                COMPARE ⚡
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-car">
+
+        <img
+        src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85"
+        alt="Sports Car">
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="stats">
+
+    <div class="stat">
+        <b>100</b>
+        <p>Cars</p>
+    </div>
+
+    <div class="stat">
+        <b>11+</b>
+        <p>Categories</p>
+    </div>
+
+    <div class="stat">
+        <b>40+</b>
+        <p>Brands</p>
+    </div>
+
+    <div class="stat">
+        <b>∞</b>
+        <p>Comparisons</p>
+    </div>
+
+</section>
+
+
+<!-- CARS -->
+
+<section class="section" id="cars">
+
+    <div class="heading">
+
+        <div class="mini">
+            ✦ EXPLORE
+        </div>
+
+        <h2>
+            Car <span>Collection</span>
+        </h2>
+
+        <p>
+            Browse 100 cars across multiple categories.
+        </p>
+
+    </div>
+
+
+    <div class="categories">
+
+        <button class="category active"
+        onclick="setCategory('all',this)">
+            ALL
+        </button>
+
+        <button class="category"
+        onclick="setCategory('Sedan',this)">
+            🚘 SEDAN
+        </button>
+
+        <button class="category"
+        onclick="setCategory('SUV',this)">
+            🚙 SUV
+        </button>
+
+        <button class="category"
+        onclick="setCategory('Sports Car',this)">
+            🏎️ SPORTS
+        </button>
+
+        <button class="category"
+        onclick="setCategory('Supercar',this)">
+            🚀 SUPERCAR
+        </button>
+
+        <button class="category"
+        onclick="setCategory('Luxury',this)">
+            💎 LUXURY
+        </button>
+
+        <button class="category"
+        onclick="setCategory('Electric',this)">
+            ⚡ ELECTRIC
+        </button>
+
+        <button class="category"
+        onclick="setCategory('Muscle',this)">
+            🔥 MUSCLE
+        </button>
+
+        <button class="category"
+        onclick="setCategory('Hot Hatch',this)">
+            🏁 HOT HATCH
+        </button>
+
+        <button class="category"
+        onclick="setCategory('Off-Road',this)">
+            🏔️ OFF-ROAD
+        </button>
+
+        <button class="category"
+        onclick="setCategory('Pickup',this)">
+            🛻 PICKUP
+        </button>
+
+    </div>
+
+
+    <div class="filters">
+
+        <input
+        class="search"
+        id="search"
+        type="text"
+        placeholder="🔍 Search car or brand...">
+
+        <select class="sort" id="sort">
+
+            <option value="default">
+                Sort: Default
+            </option>
+
+            <option value="power">
+                Highest Power
+            </option>
+
+            <option value="name">
+                Name A-Z
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <div class="car-grid" id="carGrid"></div>
+
+</section>
+
+
+<!-- COMPARISON -->
+
+<section class="section" id="compare">
+
+    <div class="heading">
+
+        <div class="mini">
+            ✦ HEAD TO HEAD
+        </div>
+
+        <h2>
+            Ultimate <span>Comparison</span>
+        </h2>
+
+        <p>
+            Select any two cars and compare their specifications.
+        </p>
+
+    </div>
+
+
+    <div class="compare-box">
+
+        <div class="selectors">
+
+            <div class="selector">
+
+                <label>CAR 01</label>
+
+                <select id="car1"></select>
+
+            </div>
+
+            <div class="selector">
+
+                <label>CAR 02</label>
+
+                <select id="car2"></select>
+
+            </div>
+
+        </div>
+
+
+        <div class="compare-cars">
+
+            <div class="compare-car">
+
+                <img id="compareImg1" alt="Car 1">
+
+                <h3 id="compareName1"></h3>
+
+            </div>
+
+            <div class="compare-car">
+
+                <img id="compareImg2" alt="Car 2">
+
+                <h3 id="compareName2"></h3>
+
+            </div>
+
+            <div class="vs">
+                VS
+            </div>
+
+        </div>
+
+
+        <table class="compare-table">
+
+            <tr>
+                <td>Brand</td>
+                <td id="brand1"></td>
+                <td id="brand2"></td>
+            </tr>
+
+            <tr>
+                <td>Category</td>
+                <td id="type1"></td>
+                <td id="type2"></td>
+            </tr>
+
+            <tr>
+                <td>Engine</td>
+                <td id="engine1"></td>
+                <td id="engine2"></td>
+            </tr>
+
+            <tr>
+                <td>Power</td>
+                <td id="power1"></td>
+                <td id="power2"></td>
+            </tr>
+
+            <tr>
+                <td>0–100 km/h</td>
+                <td id="zero1"></td>
+                <td id="zero2"></td>
+            </tr>
+
+            <tr>
+                <td>Top Speed</td>
+                <td id="speed1"></td>
+                <td id="speed2"></td>
+            </tr>
+
+            <tr>
+                <td>Price</td>
+                <td id="price1"></td>
+                <td id="price2"></td>
+            </tr>
+
+        </table>
+
+
+        <div class="performance">
+
+            <div class="performance-row">
+
+                <div class="performance-title">
+
+                    <span>CAR 01 POWER</span>
+
+                    <span id="percent1">0%</span>
+
+                </div>
+
+                <div class="bar">
+
+                    <div class="fill" id="bar1"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="performance-row">
+
+                <div class="performance-title">
+
+                    <span>CAR 02 POWER</span>
+
+                    <span id="percent2">0%</span>
+
+                </div>
+
+                <div class="bar">
+
+                    <div class="fill" id="bar2"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-box">
+
+        <button class="close" onclick="closeModal()">
+            ×
+        </button>
+
+        <img class="modal-img" id="modalImg">
+
+        <div class="modal-brand" id="modalBrand"></div>
+
+        <h2 id="modalName"></h2>
+
+        <div class="modal-grid">
+
+            <div class="modal-stat">
+                <small>CATEGORY</small>
+                <b id="modalType"></b>
+            </div>
+
+            <div class="modal-stat">
+                <small>ENGINE</small>
+                <b id="modalEngine"></b>
+            </div>
+
+            <div class="modal-stat">
+                <small>POWER</small>
+                <b id="modalPower"></b>
+            </div>
+
+            <div class="modal-stat">
+                <small>0–100</small>
+                <b id="modalZero"></b>
+            </div>
+
+            <div class="modal-stat">
+                <small>TOP SPEED</small>
+                <b id="modalSpeed"></b>
+            </div>
+
+            <div class="modal-stat">
+                <small>PRICE</small>
+                <b id="modalPrice"></b>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+
+        ZAYD
+        <span>MOTORLAB</span>
+
+    </div>
+
+    <p>
+        🚘 Cars • ⚡ Performance • 💎 Luxury
+    </p>
+
+    <p>
+        © 2026 ZAYD MOTORLAB
+    </p>
+
+</footer>
+
+
+<button
+class="top"
+onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    ↑
+</button>
+
+
+<script>
+
+/* =========================================================
+   100 CAR DATABASE
+========================================================= */
+
+const cars = [
+
+/* 1-10 SEDANS */
+
+{
+brand:"BMW",
+name:"BMW 3 Series",
+category:"Sedan",
+engine:"2.0L Turbo",
+power:255,
+powerText:"255 HP",
+zero:"5.8 sec",
+speed:"250 km/h",
+price:"₹60 Lakh"
+},
+
+{
+brand:"BMW",
+name:"BMW 5 Series",
+category:"Sedan",
+engine:"2.0L Turbo",
+power:255,
+powerText:"255 HP",
+zero:"6.1 sec",
+speed:"250 km/h",
+price:"₹75 Lakh"
+},
+
+{
+brand:"BMW",
+name:"BMW 7 Series",
+category:"Luxury",
+engine:"3.0L Turbo",
+power:375,
+powerText:"375 HP",
+zero:"5.2 sec",
+speed:"250 km/h",
+price:"₹1.50 Crore"
+},
+
+{
+brand:"Mercedes-Benz",
+name:"Mercedes C-Class",
+category:"Sedan",
+engine:"2.0L Turbo",
+power:255,
+powerText:"255 HP",
+zero:"6.0 sec",
+speed:"250 km/h",
+price:"₹58 Lakh"
+},
+
+{
+brand:"Mercedes-Benz",
+name:"Mercedes E-Class",
+category:"Luxury",
+engine:"2.0L Turbo",
+power:255,
+powerText:"255 HP",
+zero:"6.1 sec",
+speed:"250 km/h",
+price:"₹80 Lakh"
+},
+
+{
+brand:"Mercedes-Benz",
+name:"Mercedes S-Class",
+category:"Luxury",
+engine:"3.0L Turbo",
+power:429,
+powerText:"429 HP",
+zero:"4.9 sec",
+speed:"250 km/h",
+price:"₹1.80 Crore"
+},
+
+{
+brand:"Audi",
+name:"Audi A4",
+category:"Sedan",
+engine:"2.0L Turbo",
+power:201,
+powerText:"201 HP",
+zero:"6.3 sec",
+speed:"250 km/h",
+price:"₹46 Lakh"
+},
+
+{
+brand:"Audi",
+name:"Audi A6",
+category:"Sedan",
+engine:"2.0L Turbo",
+power:261,
+powerText:"261 HP",
+zero:"6.1 sec",
+speed:"250 km/h",
+price:"₹70 Lakh"
+},
+
+{
+brand:"Audi",
+name:"Audi A8",
+category:"Luxury",
+engine:"3.0L Turbo",
+power:335,
+powerText:"335 HP",
+zero:"5.6 sec",
+speed:"250 km/h",
+price:"₹1.35 Crore"
+},
+
+{
+brand:"Toyota",
+name:"Toyota Camry",
+category:"Sedan",
+engine:"2.5L Hybrid",
+power:225,
+powerText:"225 HP",
+zero:"7.4 sec",
+speed:"210 km/h",
+price:"₹48 Lakh"
+},
+
+/* 11-20 SEDANS */
+
+{
+brand:"Honda",
+name:"Honda City",
+category:"Sedan",
+engine:"1.5L Petrol",
+power:119,
+powerText:"119 HP",
+zero:"10.5 sec",
+speed:"180 km/h",
+price:"₹18 Lakh"
+},
+
+{
+brand:"Honda",
+name:"Honda Civic",
+category:"Sedan",
+engine:"1.5L Turbo",
+power:180,
+powerText:"180 HP",
+zero:"7.5 sec",
+speed:"200 km/h",
+price:"₹25 Lakh"
+},
+
+{
+brand:"Toyota",
+name:"Toyota Corolla",
+category:"Sedan",
+engine:"2.0L Petrol",
+power:169,
+powerText:"169 HP",
+zero:"9.2 sec",
+speed:"200 km/h",
+price:"₹22 Lakh"
+},
+
+{
+brand:"Volkswagen",
+name:"Volkswagen Passat",
+category:"Sedan",
+engine:"2.0L Turbo",
+power:190,
+powerText:"190 HP",
+zero:"7.5 sec",
+speed:"210 km/h",
+price:"₹40 Lakh"
+},
+
+{
+brand:"Skoda",
+name:"Skoda Superb",
+category:"Sedan",
+engine:"2.0L Turbo",
+power:188,
+powerText:"188 HP",
+zero:"7.2 sec",
+speed:"230 km/h",
+price:"₹50 Lakh"
+},
+
+{
+brand:"Volvo",
+name:"Volvo S90",
+category:"Luxury",
+engine:"2.0L Hybrid",
+power:455,
+powerText:"455 HP",
+zero:"4.7 sec",
+speed:"180 km/h",
+price:"₹75 Lakh"
+},
+
+{
+brand:"Lexus",
+name:"Lexus ES",
+category:"Luxury",
+engine:"2.5L Hybrid",
+power:215,
+powerText:"215 HP",
+zero:"8.9 sec",
+speed:"180 km/h",
+price:"₹65 Lakh"
+},
+
+{
+brand:"Genesis",
+name:"Genesis G80",
+category:"Luxury",
+engine:"2.5L Turbo",
+power:300,
+powerText:"300 HP",
+zero:"5.7 sec",
+speed:"250 km/h",
+price:"₹80 Lakh"
+},
+
+{
+brand:"Jaguar",
+name:"Jaguar XF",
+category:"Luxury",
+engine:"2.0L Turbo",
+power:246,
+powerText:"246 HP",
+zero:"6.5 sec",
+speed:"250 km/h",
+price:"₹75 Lakh"
+},
+
+{
+brand:"Nissan",
+name:"Nissan Altima",
+category:"Sedan",
+engine:"2.5L Petrol",
+power:188,
+powerText:"188 HP",
+zero:"8.4 sec",
+speed:"210 km/h",
+price:"₹35 Lakh"
+},
+
+/* 21-40 SUVs */
+
+{
+brand:"BMW",
+name:"BMW X1",
+category:"SUV",
+engine:"2.0L Turbo",
+power:241,
+powerText:"241 HP",
+zero:"6.2 sec",
+speed:"230 km/h",
+price:"₹50 Lakh"
+},
+
+{
+brand:"BMW",
+name:"BMW X3",
+category:"SUV",
+engine:"2.0L Turbo",
+power:248,
+powerText:"248 HP",
+zero:"6.3 sec",
+speed:"210 km/h",
+price:"₹75 Lakh"
+},
+
+{
+brand:"BMW",
+name:"BMW X5",
+category:"SUV",
+engine:"3.0L Turbo",
+power:335,
+powerText:"335 HP",
+zero:"5.5 sec",
+speed:"243 km/h",
+price:"₹1.05 Crore"
+},
+
+{
+brand:"BMW",
+name:"BMW X7",
+category:"Luxury",
+engine:"3.0L Turbo",
+power:375,
+powerText:"375 HP",
+zero:"5.8 sec",
+speed:"250 km/h",
+price:"₹1.30 Crore"
+},
+
+{
+brand:"Mercedes-Benz",
+name:"Mercedes GLA",
+category:"SUV",
+engine:"2.0L Turbo",
+power:221,
+powerText:"221 HP",
+zero:"7.0 sec",
+speed:"219 km/h",
+price:"₹50 Lakh"
+},
+
+{
+brand:"Mercedes-Benz",
+name:"Mercedes GLC",
+category:"SUV",
+engine:"2.0L Turbo",
+power:255,
+powerText:"255 HP",
+zero:"6.2 sec",
+speed:"240 km/h",
+price:"₹75 Lakh"
+},
+
+{
+brand:"Mercedes-Benz",
+name:"Mercedes GLE",
+category:"SUV",
+engine:"3.0L Turbo",
+power:375,
+powerText:"375 HP",
+zero:"5.3 sec",
+speed:"250 km/h",
+price:"₹1.15 Crore"
+},
+
+{
+brand:"Mercedes-Benz",
+name:"Mercedes GLS",
+category:"Luxury",
+engine:"3.0L Turbo",
+power:375,
+powerText:"375 HP",
+zero:"5.9 sec",
+speed:"250 km/h",
+price:"₹1.35 Crore"
+},
+
+{
+brand:"Audi",
+name:"Audi Q3",
+category:"SUV",
+engine:"2.0L Turbo",
+power:190,
+powerText:"190 HP",
+zero:"7.3 sec",
+speed:"220 km/h",
+price:"₹45 Lakh"
+},
+
+{
+brand:"Audi",
+name:"Audi Q5",
+category:"SUV",
+engine:"2.0L Turbo",
+power:261,
+powerText:"261 HP",
+zero:"5.9 sec",
+speed:"237 km/h",
+price:"₹65 Lakh"
+},
+
+{
+brand:"Audi",
+name:"Audi Q7",
+category:"Luxury",
+engine:"3.0L Turbo",
+power:335,
+powerText:"335 HP",
+zero:"5.6 sec",
+speed:"250 km/h",
+price:"₹1.10 Crore"
+},
+
+{
+brand:"Audi",
+name:"Audi Q8",
+category:"Luxury",
+engine:"3.0L Turbo",
+power:335,
+powerText:"335 HP",
+zero:"5.6 sec",
+speed:"250 km/h",
+price:"₹1.35 Crore"
+},
+
+{
+brand:"Toyota",
+name:"Toyota Fortuner",
+category:"SUV",
+engine:"2.8L Diesel",
+power:201,
+powerText:"201 HP",
+zero:"10.8 sec",
+speed:"176 km/h",
+price:"₹35 Lakh"
+},
+
+{
+brand:"Toyota",
+name:"Toyota Land Cruiser",
+category:"SUV",
+engine:"3.5L Twin Turbo",
+power:409,
+powerText:"409 HP",
+zero:"6.7 sec",
+speed:"210 km/h",
+price:"₹2.10 Crore"
+},
+
+{
+brand:"Hyundai",
+name:"Hyundai Creta",
+category:"SUV",
+engine:"1.5L Turbo",
+power:158,
+powerText:"158 HP",
+zero:"9.5 sec",
+speed:"195 km/h",
+price:"₹20 Lakh"
+},
+
+{
+brand:"Kia",
+name:"Kia Seltos",
+category:"SUV",
+engine:"1.5L Turbo",
+power:158,
+powerText:"158 HP",
+zero:"9.5 sec",
+speed:"190 km/h",
+price:"₹20 Lakh"
+},
+
+{
+brand:"Land Rover",
+name:"Range Rover Sport",
+category:"Luxury",
+engine:"4.4L V8",
+power:626,
+powerText:"626 HP",
+zero:"3.8 sec",
+speed:"290 km/h",
+price:"₹2.50 Crore"
+},
+
+{
+brand:"Land Rover",
+name:"Range Rover",
+category:"Luxury",
+engine:"4.4L V8",
+power:523,
+powerText:"523 HP",
+zero:"4.6 sec",
+speed:"250 km/h",
+price:"₹2.40 Crore"
+},
+
+{
+brand:"Jeep",
+name:"Jeep Grand Cherokee",
+category:"SUV",
+engine:"2.0L Turbo",
+power:270,
+powerText:"270 HP",
+zero:"7.5 sec",
+speed:"200 km/h",
+price:"₹80 Lakh"
+},
+
+{
+brand:"Jeep",
+name:"Jeep Compass",
+category:"SUV",
+engine:"2.0L Diesel",
+power:168,
+powerText:"168 HP",
+zero:"10.5 sec",
+speed:"190 km/h",
+price:"₹35 Lakh"
+},
+
+/* 41-55 SPORTS */
+
+{
+brand:"Porsche",
+name:"Porsche 911",
+category:"Sports Car",
+engine:"3.0L Twin Turbo",
+power:379,
+powerText:"379 HP",
+zero:"4.0 sec",
+speed:"293 km/h",
+price:"₹1.90 Crore"
+},
+
+{
+brand:"Porsche",
+name:"Porsche 718 Cayman",
+category:"Sports Car",
+engine:"2.0L Turbo",
+power:300,
+powerText:"300 HP",
+zero:"4.9 sec",
+speed:"275 km/h",
+price:"₹1.40 Crore"
+},
+
+{
+brand:"Porsche",
+name:"Porsche 718 Boxster",
+category:"Sports Car",
+engine:"2.0L Turbo",
+power:300,
+powerText:"300 HP",
+zero:"4.9 sec",
+speed:"275 km/h",
+price:"₹1.50 Crore"
+},
+
+{
+brand:"Toyota",
+name:"Toyota GR Supra",
+category:"Sports Car",
+engine:"3.0L Turbo",
+power:382,
+powerText:"382 HP",
+zero:"3.9 sec",
+speed:"250 km/h",
+price:"₹85 Lakh"
+},
+
+{
+brand:"Nissan",
+name:"Nissan Z",
+category:"Sports Car",
+engine:"3.0L Twin Turbo",
+power:400,
+powerText:"400 HP",
+zero:"4.5 sec",
+speed:"250 km/h",
+price:"₹65 Lakh"
+},
+
+{
+brand:"BMW",
+name:"BMW M2",
+category:"Sports Car",
+engine:"3.0L Twin Turbo",
+power:453,
+powerText:"453 HP",
+zero:"4.1 sec",
+speed:"285 km/h",
+price:"₹1.10 Crore"
+},
+
+{
+brand:"BMW",
+name:"BMW M3",
+category:"Sports Car",
+engine:"3.0L Twin Turbo",
+power:503,
+powerText:"503 HP",
+zero:"3.8 sec",
+speed:"290 km/h",
+price:"₹1.30 Crore"
+},
+
+{
+brand:"BMW",
+name:"BMW M4",
+category:"Sports Car",
+engine:"3.0L Twin Turbo",
+power:503,
+powerText:"503 HP",
+zero:"3.8 sec",
+speed:"290 km/h",
+price:"₹1.48 Crore"
+},
+
+{
+brand:"Mercedes-Benz",
+name:"Mercedes AMG GT",
+category:"Sports Car",
+engine:"4.0L V8",
+power:577,
+powerText:"577 HP",
+zero:"3.2 sec",
+speed:"315 km/h",
+price:"₹2.70 Crore"
+},
+
+{
+brand:"Audi",
+name:"Audi RS5",
+category:"Sports Car",
+engine:"2.9L V6 Twin Turbo",
+power:444,
+powerText:"444 HP",
+zero:"3.9 sec",
+speed:"250 km/h",
+price:"₹1.13 Crore"
+},
+
+{
+brand:"Chevrolet",
+name:"Chevrolet Corvette C8",
+category:"Sports Car",
+engine:"6.2L V8",
+power:490,
+powerText:"490 HP",
+zero:"3.0 sec",
+speed:"312 km/h",
+price:"₹1.20 Crore"
+},
+
+{
+brand:"Ford",
+name:"Ford GT",
+category:"Sports Car",
+engine:"3.5L Twin Turbo V6",
+power:660,
+powerText:"660 HP",
+zero:"3.0 sec",
+speed:"348 km/h",
+price:"₹4 Crore"
+},
+
+{
+brand:"Lotus",
+name:"Lotus Emira",
+category:"Sports Car",
+engine:"3.5L Supercharged V6",
+power:400,
+powerText:"400 HP",
+zero:"4.2 sec",
+speed:"290 km/h",
+price:"₹1.70 Crore"
+},
+
+{
+brand:"Alpine",
+name:"Alpine A110",
+category:"Sports Car",
+engine:"1.8L Turbo",
+power:300,
+powerText:"300 HP",
+zero:"4.2 sec",
+speed:"275 km/h",
+price:"₹1 Crore"
+},
+
+{
+brand:"Subaru",
+name:"Subaru BRZ",
+category:"Sports Car",
+engine:"2.4L Boxer",
+power:228,
+powerText:"228 HP",
+zero:"6.3 sec",
+speed:"226 km/h",
+price:"₹45 Lakh"
+},
+
+/* 56-70 SUPERCARS */
+
+{
+brand:"Lamborghini",
+name:"Lamborghini Huracan",
+category:"Supercar",
+engine:"5.2L V10",
+power:631,
+powerText:"631 HP",
+zero:"2.9 sec",
+speed:"325 km/h",
+price:"₹4 Crore"
+},
+
+{
+brand:"Lamborghini",
+name:"Lamborghini Aventador",
+category:"Supercar",
+engine:"6.5L V12",
+power:769,
+powerText:"769 HP",
+zero:"2.8 sec",
+speed:"350 km/h",
+price:"₹5 Crore"
+},
+
+{
+brand:"Lamborghini",
+name:"Lamborghini Revuelto",
+category:"Supercar",
+engine:"6.5L V12 Hybrid",
+power:1001,
+powerText:"1001 HP",
+zero:"2.5 sec",
+speed:"350 km/h",
+price:"₹8.89 Crore"
+},
+
+{
+brand:"Ferrari",
+name:"Ferrari 296 GTB",
+category:"Supercar",
+engine:"3.0L V6 Hybrid",
+power:819,
+powerText:"819 HP",
+zero:"2.9 sec",
+speed:"330 km/h",
+price:"₹5.40 Crore"
+},
+
+{
+brand:"Ferrari",
+name:"Ferrari SF90",
+category:"Supercar",
+engine:"4.0L V8 Hybrid",
+power:986,
+powerText:"986 HP",
+zero:"2.5 sec",
+speed:"340 km/h",
+price:"₹7.50 Crore"
+},
+
+{
+brand:"Ferrari",
+name:"Ferrari F8 Tributo",
+category:"Supercar",
+engine:"3.9L V8",
+power:710,
+powerText:"710 HP",
+zero:"2.9 sec",
+speed:"340 km/h",
+price:"₹4.50 Crore"
+},
+
+{
+brand:"McLaren",
+name:"McLaren 720S",
+category:"Supercar",
+engine:"4.0L Twin Turbo V8",
+power:710,
+powerText:"710 HP",
+zero:"2.9 sec",
+speed:"341 km/h",
+price:"₹5 Crore"
+},
+
+{
+brand:"McLaren",
+name:"McLaren 750S",
+category:"Supercar",
+engine:"4.0L Twin Turbo V8",
+power:740,
+powerText:"740 HP",
+zero:"2.8 sec",
+speed:"332 km/h",
+price:"₹5.50 Crore"
+},
+
+{
+brand:"McLaren",
+name:"McLaren Artura",
+category:"Supercar",
+engine:"3.0L V6 Hybrid",
+power:671,
+powerText:"671 HP",
+zero:"3.0 sec",
+speed:"330 km/h",
+price:"₹5 Crore"
+},
+
+{
+brand:"Aston Martin",
+name:"Aston Martin Vantage",
+category:"Supercar",
+engine:"4.0L Twin Turbo V8",
+power:656,
+powerText:"656 HP",
+zero:"3.5 sec",
+speed:"325 km/h",
+price:"₹3 Crore"
+},
+
+{
+brand:"Aston Martin",
+name:"Aston Martin DB12",
+category:"Luxury",
+engine:"4.0L Twin Turbo V8",
+power:671,
+powerText:"671 HP",
+zero:"3.6 sec",
+speed:"325 km/h",
+price:"₹4 Crore"
+},
+
+{
+brand:"Maserati",
+name:"Maserati MC20",
+category:"Supercar",
+engine:"3.0L Twin Turbo V6",
+power:621,
+powerText:"621 HP",
+zero:"2.9 sec",
+speed:"325 km/h",
+price:"₹3.70 Crore"
+},
+
+{
+brand:"Pagani",
+name:"Pagani Huayra",
+category:"Supercar",
+engine:"6.0L Twin Turbo V12",
+power:720,
+powerText:"720 HP",
+zero:"3.0 sec",
+speed:"383 km/h",
+price:"₹25 Crore"
+},
+
+{
+brand:"Koenigsegg",
+name:"Koenigsegg Jesko",
+category:"Supercar",
+engine:"5.0L Twin Turbo V8",
+power:1281,
+powerText:"1281 HP",
+zero:"2.5 sec",
+speed:"480 km/h",
+price:"₹30 Crore"
+},
+
+{
+brand:"Bugatti",
+name:"Bugatti Chiron",
+category:"Supercar",
+engine:"8.0L Quad Turbo W16",
+power:1479,
+powerText:"1479 HP",
+zero:"2.4 sec",
+speed:"420 km/h",
+price:"₹20 Crore"
+},
+
+/* 71-80 ELECTRIC */
+
+{
+brand:"Tesla",
+name:"Tesla Model 3",
+category:"Electric",
+engine:"Dual Electric Motor",
+power:394,
+powerText:"394 HP",
+zero:"4.4 sec",
+speed:"201 km/h",
+price:"₹45 Lakh"
+},
+
+{
+brand:"Tesla",
+name:"Tesla Model S",
+category:"Electric",
+engine:"Dual Electric Motor",
+power:670,
+powerText:"670 HP",
+zero:"3.2 sec",
+speed:"250 km/h",
+price:"₹1.10 Crore"
+},
+
+{
+brand:"Tesla",
+name:"Tesla Model X",
+category:"Electric",
+engine:"Dual Electric Motor",
+power:670,
+powerText:"670 HP",
+zero:"3.8 sec",
+speed:"250 km/h",
+price:"₹1.20 Crore"
+},
+
+{
+brand:"Tesla",
+name:"Tesla Model Y",
+category:"Electric",
+engine:"Dual Electric Motor",
+power:384,
+powerText:"384 HP",
+zero:"5.0 sec",
+speed:"217 km/h",
+price:"₹55 Lakh"
+},
+
+{
+brand:"Porsche",
+name:"Porsche Taycan",
+category:"Electric",
+engine:"Dual Electric Motor",
+power:469,
+powerText:"469 HP",
+zero:"4.0 sec",
+speed:"250 km/h",
+price:"₹1.70 Crore"
+},
+
+{
+brand:"Hyundai",
+name:"Hyundai Ioniq 5",
+category:"Electric",
+engine:"Dual Electric Motor",
+power:320,
+powerText:"320 HP",
+zero:"5.2 sec",
+speed:"185 km/h",
+price:"₹46 Lakh"
+},
+
+{
+brand:"Audi",
+name:"Audi RS e-tron GT",
+category:"Electric",
+engine:"Dual Electric Motor",
+power:637,
+powerText:"637 HP",
+zero:"3.3 sec",
+speed:"250 km/h",
+price:"₹2 Crore"
+},
+
+{
+brand:"BMW",
+name:"BMW i5",
+category:"Electric",
+engine:"Dual Electric Motor",
+power:593,
+powerText:"593 HP",
+zero:"3.8 sec",
+speed:"230 km/h",
+price:"₹1.20 Crore"
+},
+
+{
+brand:"Lucid",
+name:"Lucid Air",
+category:"Electric",
+engine:"Dual Electric Motor",
+power:819,
+powerText:"819 HP",
+zero:"3.0 sec",
+speed:"270 km/h",
+price:"₹1.50 Crore"
+},
+
+{
+brand:"Rimac",
+name:"Rimac Nevera",
+category:"Electric",
+engine:"Quad Electric Motor",
+power:1888,
+powerText:"1888 HP",
+zero:"1.9 sec",
+speed:"412 km/h",
+price:"₹20 Crore"
+},
+
+/* 81-90 MUSCLE + HOT HATCH */
+
+{
+brand:"Ford",
+name:"Ford Mustang",
+category:"Muscle",
+engine:"5.0L V8",
+power:480,
+powerText:"480 HP",
+zero:"4.2 sec",
+speed:"250 km/h",
+price:"₹80 Lakh"
+},
+
+{
+brand:"Ford",
+name:"Ford Mustang Dark Horse",
+category:"Muscle",
+engine:"5.0L V8",
+power:500,
+powerText:"500 HP",
+zero:"3.7 sec",
+speed:"263 km/h",
+price:"₹90 Lakh"
+},
+
+{
+brand:"Dodge",
+name:"Dodge Challenger",
+category:"Muscle",
+engine:"6.2L V8",
+power:717,
+powerText:"717 HP",
+zero:"3.6 sec",
+speed:"320 km/h",
+price:"₹1 Crore"
+},
+
+{
+brand:"Dodge",
+name:"Dodge Charger",
+category:"Muscle",
+engine:"6.2L V8",
+power:717,
+powerText:"717 HP",
+zero:"3.6 sec",
+speed:"315 km/h",
+price:"₹1 Crore"
+},
+
+{
+brand:"Chevrolet",
+name:"Chevrolet Camaro",
+category:"Muscle",
+engine:"6.2L V8",
+power:455,
+powerText:"455 HP",
+zero:"4.0 sec",
+speed:"290 km/h",
+price:"₹70 Lakh"
+},
+
+{
+brand:"Volkswagen",
+name:"Golf GTI",
+category:"Hot Hatch",
+engine:"2.0L Turbo",
+power:241,
+powerText:"241 HP",
+zero:"5.1 sec",
+speed:"250 km/h",
+price:"₹45 Lakh"
+},
+
+{
+brand:"Hyundai",
+name:"Hyundai i20 N",
+category:"Hot Hatch",
+engine:"1.6L Turbo",
+power:201,
+powerText:"201 HP",
+zero:"6.7 sec",
+speed:"230 km/h",
+price:"₹25 Lakh"
+},
+
+{
+brand:"Honda",
+name:"Honda Civic Type R",
+category:"Hot Hatch",
+engine:"2.0L Turbo",
+power:315,
+powerText:"315 HP",
+zero:"5.4 sec",
+speed:"275 km/h",
+price:"₹45 Lakh"
+},
+
+{
+brand:"Toyota",
+name:"Toyota GR Yaris",
+category:"Hot Hatch",
+engine:"1.6L Turbo",
+power:268,
+powerText:"268 HP",
+zero:"5.2 sec",
+speed:"230 km/h",
+price:"₹35 Lakh"
+},
+
+{
+brand:"Renault",
+name:"Renault Megane RS",
+category:"Hot Hatch",
+engine:"1.8L Turbo",
+power:296,
+powerText:"296 HP",
+zero:"5.7 sec",
+speed:"255 km/h",
+price:"₹40 Lakh"
+},
+
+/* 91-100 OFF ROAD + PICKUP */
+
+{
+brand:"Jeep",
+name:"Jeep Wrangler",
+category:"Off-Road",
+engine:"2.0L Turbo",
+power:270,
+powerText:"270 HP",
+zero:"7.6 sec",
+speed:"180 km/h",
+price:"₹70 Lakh"
+},
+
+{
+brand:"Ford",
+name:"Ford Bronco",
+category:"Off-Road",
+engine:"2.7L V6 Turbo",
+power:315,
+powerText:"315 HP",
+zero:"6.7 sec",
+speed:"180 km/h",
+price:"₹65 Lakh"
+},
+
+{
+brand:"Mercedes-Benz",
+name:"Mercedes G-Class",
+category:"Off-Road",
+engine:"4.0L V8",
+power:416,
+powerText:"416 HP",
+zero:"5.9 sec",
+speed:"210 km/h",
+price:"₹2.55 Crore"
+},
+
+{
+brand:"Toyota",
+name:"Toyota Land Cruiser 70",
+category:"Off-Road",
+engine:"4.5L Diesel",
+power:202,
+powerText:"202 HP",
+zero:"11 sec",
+speed:"160 km/h",
+price:"₹90 Lakh"
+},
+
+{
+brand:"Suzuki",
+name:"Suzuki Jimny",
+category:"Off-Road",
+engine:"1.5L Petrol",
+power:103,
+powerText:"103 HP",
+zero:"12 sec",
+speed:"145 km/h",
+price:"₹15 Lakh"
+},
+
+{
+brand:"Ford",
+name:"Ford F-150",
+category:"Pickup",
+engine:"5.0L V8",
+power:400,
+powerText:"400 HP",
+zero:"5.8 sec",
+speed:"180 km/h",
+price:"₹70 Lakh"
+},
+
+{
+brand:"Toyota",
+name:"Toyota Hilux",
+category:"Pickup",
+engine:"2.8L Diesel",
+power:201,
+powerText:"201 HP",
+zero:"10 sec",
+speed:"175 km/h",
+price:"₹35 Lakh"
+},
+
+{
+brand:"Ford",
+name:"Ford Ranger",
+category:"Pickup",
+engine:"3.0L V6",
+power:405,
+powerText:"405 HP",
+zero:"5.5 sec",
+speed:"180 km/h",
+price:"₹55 Lakh"
+},
+
+{
+brand:"Chevrolet",
+name:"Chevrolet Silverado",
+category:"Pickup",
+engine:"6.2L V8",
+power:420,
+powerText:"420 HP",
+zero:"6.1 sec",
+speed:"180 km/h",
+price:"₹65 Lakh"
+},
+
+{
+brand:"RAM",
+name:"RAM 1500 TRX",
+category:"Pickup",
+engine:"6.2L Supercharged V8",
+power:702,
+powerText:"702 HP",
+zero:"4.5 sec",
+speed:"190 km/h",
+price:"₹1.20 Crore"
+}
+
+];
+
+
+/* =========================================================
+   IMAGE SYSTEM
+========================================================= */
+
+const carPhotos = [
+
+"https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1556189250-72ba954cfc2b?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1551830820-330a71b99659?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1523983388277-336a66bf9bcd?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1614200179396-2bdb77ebf8b5?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=85",
+
+"https://images.unsplash.com/photo-1520031441872-265e4ff703f4?auto=format&fit=crop&w=1000&q=85"
+
+];
+
+
+/*
+Assign an image to every car.
+The photos rotate through a large collection so
+every card has a photo.
+*/
+
+cars.forEach((car,index)=>{
+    car.image=carPhotos[index % carPhotos.length];
+});
+
+
+/* ELEMENTS */
+
+const grid=document.getElementById("carGrid");
+const search=document.getElementById("search");
+const sort=document.getElementById("sort");
+const car1=document.getElementById("car1");
+const car2=document.getElementById("car2");
+
+let selectedCategory="all";
+
+
+/* CATEGORY */
+
+function setCategory(category,button){
+
+    selectedCategory=category;
+
+    document.querySelectorAll(".category")
+    .forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    displayCars();
+}
+
+
+/* DISPLAY */
+
+function displayCars(){
+
+    const text=search.value.toLowerCase();
+
+    let result=cars.filter(car=>{
+
+        const searchMatch=
+        car.name.toLowerCase().includes(text) ||
+        car.brand.toLowerCase().includes(text);
+
+        const categoryMatch=
+        selectedCategory==="all" ||
+        car.category===selectedCategory;
+
+        return searchMatch && categoryMatch;
+    });
+
+
+    if(sort.value==="power"){
+        result.sort((a,b)=>b.power-a.power);
+    }
+
+    if(sort.value==="name"){
+        result.sort((a,b)=>
+            a.name.localeCompare(b.name)
+        );
+    }
+
+
+    grid.innerHTML="";
+
+
+    result.forEach(car=>{
+
+        const index=cars.indexOf(car);
+
+        grid.innerHTML+=`
+
+        <div class="card">
+
+            <div class="card-image">
+
+                <img
+                src="${car.image}"
+                loading="lazy"
+                alt="${car.name}">
+
+                <div class="card-category">
+                    ${car.category}
+                </div>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="brand">
+                    ${car.brand}
+                </div>
+
+                <h3>
+                    ${car.name}
+                </h3>
+
+                <div class="engine">
+                    ${car.engine}
+                </div>
+
+                <div class="specs">
+
+                    <div class="spec">
+                        <small>POWER</small>
+                        <b>${car.powerText}</b>
+                    </div>
+
+                    <div class="spec">
+                        <small>0–100</small>
+                        <b>${car.zero}</b>
+                    </div>
+
+                    <div class="spec">
+                        <small>SPEED</small>
+                        <b>${car.speed}</b>
+                    </div>
+
+                    <div class="spec">
+                        <small>PRICE</small>
+                        <b>${car.price}</b>
+                    </div>
+
+                </div>
+
+                <button
+                class="details"
+                onclick="openModal(${index})">
+
+                    VIEW DETAILS →
+
+                </button>
+
+            </div>
+
+        </div>
+
+        `;
+    });
+
+
+    if(result.length===0){
+
+        grid.innerHTML=`
+
+        <div style="
+        grid-column:1/-1;
+        text-align:center;
+        padding:80px;
+        color:#777;
+        font-size:20px;">
+
+            🔍 No cars found
+
+        </div>
+
+        `;
+    }
+}
+
+
+/* COMPARISON DROPDOWNS */
+
+cars.forEach((car,index)=>{
+
+    car1.innerHTML+=`
+        <option value="${index}">
+            ${car.brand} ${car.name}
+        </option>
+    `;
+
+    car2.innerHTML+=`
+        <option value="${index}">
+            ${car.brand} ${car.name}
+        </option>
+    `;
+
+});
+
+
+/* COMPARISON */
+
+function updateComparison(){
+
+    const a=cars[Number(car1.value)];
+    const b=cars[Number(car2.value)];
+
+    document.getElementById("compareImg1").src=a.image;
+    document.getElementById("compareImg2").src=b.image;
+
+    document.getElementById("compareName1").textContent=a.name;
+    document.getElementById("compareName2").textContent=b.name;
+
+    document.getElementById("brand1").textContent=a.brand;
+    document.getElementById("brand2").textContent=b.brand;
+
+    document.getElementById("type1").textContent=a.category;
+    document.getElementById("type2").textContent=b.category;
+
+    document.getElementById("engine1").textContent=a.engine;
+    document.getElementById("engine2").textContent=b.engine;
+
+    document.getElementById("power1").textContent=a.powerText;
+    document.getElementById("power2").textContent=b.powerText;
+
+    document.getElementById("zero1").textContent=a.zero;
+    document.getElementById("zero2").textContent=b.zero;
+
+    document.getElementById("speed1").textContent=a.speed;
+    document.getElementById("speed2").textContent=b.speed;
+
+    document.getElementById("price1").textContent=a.price;
+    document.getElementById("price2").textContent=b.price;
+
+
+    const max=Math.max(a.power,b.power);
+
+    const p1=Math.round(a.power/max*100);
+    const p2=Math.round(b.power/max*100);
+
+    document.getElementById("bar1").style.width=p1+"%";
+    document.getElementById("bar2").style.width=p2+"%";
+
+    document.getElementById("percent1").textContent=p1+"%";
+    document.getElementById("percent2").textContent=p2+"%";
+}
+
+
+/* MODAL */
+
+function openModal(index){
+
+    const car=cars[index];
+
+    document.getElementById("modal")
+    .classList.add("show");
+
+    document.getElementById("modalImg").src=car.image;
+
+    document.getElementById("modalBrand").textContent=car.brand;
+
+    document.getElementById("modalName").textContent=car.name;
+
+    document.getElementById("modalType").textContent=car.category;
+
+    document.getElementById("modalEngine").textContent=car.engine;
+
+    document.getElementById("modalPower").textContent=car.powerText;
+
+    document.getElementById("modalZero").textContent=car.zero;
+
+    document.getElementById("modalSpeed").textContent=car.speed;
+
+    document.getElementById("modalPrice").textContent=car.price;
+}
+
+
+function closeModal(){
+
+    document.getElementById("modal")
+    .classList.remove("show");
+
+}
+
+
+document.getElementById("modal")
+.addEventListener("click",function(event){
+
+    if(event.target===this){
+        closeModal();
+    }
+
+});
+
+
+/* EVENTS */
+
+search.addEventListener(
+    "input",
+    displayCars
+);
+
+sort.addEventListener(
+    "change",
+    displayCars
+);
+
+car1.addEventListener(
+    "change",
+    updateComparison
+);
+
+car2.addEventListener(
+    "change",
+    updateComparison
+);
+
+
+/* START */
+
+displayCars();
+
+car1.value=0;
+car2.value=55;
+
+updateComparison();
+
+</script>
+
+</body>
+</html>
